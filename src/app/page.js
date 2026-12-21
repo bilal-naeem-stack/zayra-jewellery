@@ -5,11 +5,11 @@ import FeaturedCollection from "@/components/FeaturedCollection";
 import Footer from "@/components/Footer";
 export default function Home() {
   return (
-   <>
-   <Navbar/>
-   <Hero/>
-   <FeaturedCollection/>
-   <Footer/>
-   </>
+    <>
+      <Navbar />
+      <Hero />
+      <FeaturedCollection />
+      <Footer />
+    </>
   );
 }
