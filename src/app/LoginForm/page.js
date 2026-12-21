@@ -1,8 +1,7 @@
-const LoginForm=()=>{
-  return(
-    <>
-    <h1>Login Page</h1>
-    </>
-  )
+export default function LoginFormPage() {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <h1>Login</h1>
+    </div>
+  );
 }
-export default LoginForm();
