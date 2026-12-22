@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import products from "@/app/data/product.json";
-
+export function generateStaticParams() {
+  return products.map((item) => ({
+    id: item.id,
+  }));
+}
 export default async function ProductDetailPage({ params }) {
   const { id } = await params;
   const product = products.find((item) => item.id === id);
