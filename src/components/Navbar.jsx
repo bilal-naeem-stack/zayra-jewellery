@@ -45,9 +45,7 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.2em]">
-          <Link href="/" className="hover:opacity-60 transition">
-            Home
-          </Link>
+          
           <Link href="/shop" className="hover:opacity-60 transition">
             Shop
           </Link>
@@ -223,13 +221,7 @@ export default function Navbar() {
       {/* Mobile Dropdown Menu */}
       {menuOpen && (
         <div className="md:hidden bg-[#F5F2EB] border-t border-[#0A2424]/15 px-6 py-5 flex flex-col gap-4 text-xs uppercase tracking-[0.2em]">
-          <Link
-            href="/"
-            onClick={() => setMenuOpen(false)}
-            className="py-1 border-b border-[#0A2424]/10"
-          >
-            Home
-          </Link>
+         
           <Link
             href="/shop"
             onClick={() => setMenuOpen(false)}
