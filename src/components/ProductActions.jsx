@@ -1,20 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import { useStore } from "@/context/StoreContext"; // Agar path alag ho to adjust kar lein
+import { useRouter } from "next/navigation";
+import { useStore } from "@/context/StoreContext";
 
 export default function ProductActions({ product }) {
   const [selectedImage, setSelectedImage] = useState(product.images[0]);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const { addToCart, toggleWishlist, isInWishlist } = useStore();
+  const router = useRouter();
+  const { addToCart, toggleWishlist, isInWishlist, user } = useStore();
   const wishlisted = isInWishlist(product.id);
 
   const handleAddToCart = () => {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
     addToCart(product, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
+  };
+
+  const handleWishlist = () => {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
+    toggleWishlist(product);
   };
 
   return (
@@ -144,7 +158,7 @@ export default function ProductActions({ product }) {
 
           <button
             type="button"
-            onClick={() => toggleWishlist(product)}
+            onClick={handleWishlist}
             className={`px-6 py-4 border border-[#0A2424] text-xs uppercase tracking-[0.2em] transition cursor-pointer ${
               wishlisted
                 ? "bg-[#0A2424] text-[#F5F2EB]"

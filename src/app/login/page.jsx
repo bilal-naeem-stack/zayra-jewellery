@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useStore } from "@/context/StoreContext";
 
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
-  const [message, setMessage] = useState("");
+  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+  const [error, setError] = useState("");
+  const { login, signup } = useStore();
+  const router = useRouter();
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -18,16 +18,23 @@ export default function LoginPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError("");
+
     if (!formData.email || !formData.password || (!isLogin && !formData.name)) {
-      setMessage("Please fill in all required fields.");
+      setError("Please fill in all required fields.");
       return;
     }
-    setMessage(
-      isLogin
-        ? `Welcome back, ${formData.email}!`
-        : `Account created for ${formData.name}!`
-    );
-    setFormData({ name: "", email: "", password: "" });
+
+    const result = isLogin
+      ? login(formData.email, formData.password)
+      : signup(formData.name, formData.email, formData.password);
+
+    if (!result.success) {
+      setError(result.message);
+      return;
+    }
+
+    router.push("/shop");
   };
 
   return (
@@ -85,9 +92,9 @@ export default function LoginPage() {
             />
           </div>
 
-          {message && (
-            <p className="text-xs text-center py-2 px-3 bg-[#0A2424]/10 text-[#0A2424]">
-              {message}
+          {error && (
+            <p className="text-xs text-center py-2 px-3 bg-red-50 text-red-700 border border-red-200">
+              {error}
             </p>
           )}
 
@@ -105,7 +112,7 @@ export default function LoginPage() {
             type="button"
             onClick={() => {
               setIsLogin(!isLogin);
-              setMessage("");
+              setError("");
             }}
             className="underline underline-offset-4 text-[#0A2424] font-medium cursor-pointer"
           >

@@ -80,7 +80,133 @@
     "weight": "3.1g",
     "description": "Clean modern band crafted for stacking or solo everyday wear.",
     "images": [
+      "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-07",
+    "name": "Lyra Halo Diamond Pendant",
+    "category": "Diamond",
+    "type": "Necklaces",
+    "price": 1490,
+    "metal": "18K White Gold",
+    "weight": "5.6g",
+    "description": "Radiant round diamond framed by a micro-pavé halo on a fine white gold chain.",
+    "images": [
+      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-08",
+    "name": "Sana 22K Gold Drop Earrings",
+    "category": "Gold",
+    "type": "Earrings",
+    "price": 620,
+    "metal": "22K Yellow Gold",
+    "weight": "7.8g",
+    "description": "Graceful textured drop earrings crafted to catch the light from every angle.",
+    "images": [
+      "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-09",
+    "name": "Selene Silver Charm Bracelet",
+    "category": "Silver",
+    "type": "Bracelets",
+    "price": 180,
+    "metal": "925 Sterling Silver",
+    "weight": "9.2g",
+    "description": "Delicate chain bracelet finished with mirror-polished sterling silver links.",
+    "images": [
+      "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-10",
+    "name": "Elise Diamond Stud Earrings",
+    "category": "Diamond",
+    "type": "Earrings",
+    "price": 980,
+    "metal": "18K White Gold",
+    "weight": "2.9g",
+    "description": "Classic four-prong brilliant-cut diamond studs for timeless sophistication.",
+    "images": [
+      "https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-11",
+    "name": "Mina Signet Gold Ring",
+    "category": "Gold",
+    "type": "Rings",
+    "price": 540,
+    "metal": "18K Yellow Gold",
+    "weight": "6.5g",
+    "description": "Sleek polished dome signet ring offering a bold yet refined silhouette.",
+    "images": [
+      "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-12",
+    "name": "Nyla Silver Pendant Necklace",
+    "category": "Silver",
+    "type": "Necklaces",
+    "price": 165,
+    "metal": "925 Sterling Silver",
+    "weight": "7.4g",
+    "description": "Subtle teardrop pendant suspended on a durable Italian sterling chain.",
+    "images": [
+      "https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-13",
+    "name": "Aria Eternity Diamond Band",
+    "category": "Diamond",
+    "type": "Rings",
+    "price": 1620,
+    "metal": "Platinum",
+    "weight": "4.8g",
+    "description": "Full circle of matched brilliant diamonds set in enduring platinum.",
+    "images": [
       "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-14",
+    "name": "Meher Bridal Gold Choker",
+    "category": "Gold",
+    "type": "Necklaces",
+    "price": 2150,
+    "metal": "22K Yellow Gold",
+    "weight": "26.0g",
+    "description": "Statement heirloom choker handcrafted for weddings and grand celebrations.",
+    "images": [
+      "https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?w=800"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "jwl-15",
+    "name": "Veda Silver Cuff Bangle",
+    "category": "Silver",
+    "type": "Bracelets",
+    "price": 210,
+    "metal": "925 Sterling Silver",
+    "weight": "14.5g",
+    "description": "Sculptural open cuff with a satin-brushed interior and glossy outer finish.",
+    "images": [
+      "https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=800"
     ],
     "inStock": true
   }

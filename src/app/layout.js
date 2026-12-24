@@ -1,16 +1,18 @@
-import { StoreProvider } from "@/context/StoreContext";
 import "./globals.css";
+import { StoreProvider } from "@/context/StoreContext";
+import Navbar from "@/components/Navbar";
 
 export const metadata = {
-  title: "Aurelia | Fine Jewellery Store",
-  description: "Gold, silver, and diamond luxury jewellery collection.",
+  title: "Zayra Jewellery",
+  description: "Timeless luxury gold, silver, and diamond jewellery.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body  class="bg-white font-serif text-gray-900">
+      <body className="bg-[#F5F2EB] text-[#0A2424]">
         <StoreProvider>
+          <Navbar />
           {children}
         </StoreProvider>
       </body>

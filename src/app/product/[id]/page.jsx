@@ -20,12 +20,16 @@ export default async function ProductDetailPage({ params }) {
   return (
     <main className="min-h-screen bg-[#F5F2EB] text-[#0A2424] px-6 py-12 md:py-16">
       <div className="max-w-6xl mx-auto">
-        <Link
-          href="/shop"
-          className="inline-block text-xs uppercase tracking-[0.2em] border-b border-[#0A2424] pb-1 mb-10 hover:text-[#0A2424]/60 transition"
-        >
-          ← Back to Shop
-        </Link>
+        {/* Yahan add kiya hai (← Home aur ← Back to Shop) */}
+        <div className="flex items-center gap-6 mb-10">
+         
+          <Link
+            href="/shop"
+            className="inline-block text-xs uppercase tracking-[0.2em] border-b border-[#0A2424] pb-1 hover:text-[#0A2424]/60 transition"
+          >
+            ← Back to Shop
+          </Link>
+        </div>
 
         <ProductActions product={product} />
       </div>

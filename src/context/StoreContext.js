@@ -6,14 +6,18 @@ const StoreContext = createContext();
 export function StoreProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
+  const [user, setUser] = useState(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Page load hone par localStorage se data uthana
   useEffect(() => {
     const savedCart = localStorage.getItem("aurelia_cart");
     const savedWishlist = localStorage.getItem("aurelia_wishlist");
+    const savedUser = localStorage.getItem("zayra_current_user");
+
     if (savedCart) setCart(JSON.parse(savedCart));
     if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+    if (savedUser) setUser(JSON.parse(savedUser));
     setIsLoaded(true);
   }, []);
 
@@ -67,6 +71,43 @@ export function StoreProvider({ children }) {
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
+  // Auth functions
+  const signup = (name, email, password) => {
+    const users = JSON.parse(localStorage.getItem("zayra_users") || "[]");
+    const exists = users.find((u) => u.email === email);
+    if (exists) {
+      return {
+        success: false,
+        message: "An account with this email already exists.",
+      };
+    }
+    const newUser = { name, email, password };
+    users.push(newUser);
+    localStorage.setItem("zayra_users", JSON.stringify(users));
+    localStorage.setItem("zayra_current_user", JSON.stringify({ name, email }));
+    setUser({ name, email });
+    return { success: true };
+  };
+
+  const login = (email, password) => {
+    const users = JSON.parse(localStorage.getItem("zayra_users") || "[]");
+    const found = users.find(
+      (u) => u.email === email && u.password === password
+    );
+    if (!found) {
+      return { success: false, message: "Invalid email or password." };
+    }
+    const currentUser = { name: found.name, email: found.email };
+    localStorage.setItem("zayra_current_user", JSON.stringify(currentUser));
+    setUser(currentUser);
+    return { success: true };
+  };
+
+  const logout = () => {
+    localStorage.removeItem("zayra_current_user");
+    setUser(null);
+  };
+
   return (
     <StoreContext.Provider
       value={{
@@ -80,6 +121,10 @@ export function StoreProvider({ children }) {
         isInWishlist,
         cartCount,
         cartTotal,
+        user,
+        signup,
+        login,
+        logout,
       }}
     >
       {children}
