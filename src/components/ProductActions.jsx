@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { useStore } from "@/context/StoreContext";
 
 export default function ProductActions({ product }) {
@@ -33,22 +34,35 @@ export default function ProductActions({ product }) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start">
-      {/* Left: Interactive Image Switcher */}
-      <div className="space-y-4">
-        <div className="bg-[#EAE5D9] overflow-hidden">
-          <img
-            src={selectedImage}
-            alt={product.name}
-            className="w-full aspect-[4/5] object-cover transition duration-300"
-          />
+      {/* Left: Interactive Image Switcher with Smooth Cross-Fade */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="space-y-4"
+      >
+        <div className="bg-[#EAE5D9] overflow-hidden relative aspect-[4/5]">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={selectedImage}
+              src={selectedImage}
+              alt={product.name}
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="w-full h-full object-cover"
+            />
+          </AnimatePresence>
         </div>
 
         {product.images.length > 1 && (
           <div className="grid grid-cols-4 gap-3">
             {product.images.map((img, index) => (
-              <button
+              <motion.button
                 key={index}
                 type="button"
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setSelectedImage(img)}
                 className={`bg-[#EAE5D9] overflow-hidden border-2 transition cursor-pointer ${
                   selectedImage === img
@@ -61,14 +75,19 @@ export default function ProductActions({ product }) {
                   alt={`${product.name} view ${index + 1}`}
                   className="w-full aspect-square object-cover"
                 />
-              </button>
+              </motion.button>
             ))}
           </div>
         )}
-      </div>
+      </motion.div>
 
-      {/* Right: Product Details + Actions */}
-      <div className="flex flex-col">
+      {/* Right: Product Details + Actions with Smooth Slide-In */}
+      <motion.div
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+        className="flex flex-col"
+      >
         <p className="text-xs uppercase tracking-[0.25em] text-[#0A2424]/70 mb-2">
           {product.category} / {product.type}
         </p>
@@ -123,28 +142,31 @@ export default function ProductActions({ product }) {
             Quantity
           </span>
           <div className="flex items-center border border-[#0A2424]">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               className="px-4 py-2 text-base hover:bg-[#0A2424] hover:text-[#F5F2EB] transition cursor-pointer"
             >
               -
-            </button>
+            </motion.button>
             <span className="px-5 py-2 text-sm font-medium">{quantity}</span>
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={() => setQuantity((q) => q + 1)}
               className="px-4 py-2 text-base hover:bg-[#0A2424] hover:text-[#F5F2EB] transition cursor-pointer"
             >
               +
-            </button>
+            </motion.button>
           </div>
         </div>
 
         {/* Add to Cart & Wishlist Buttons */}
         <div className="flex flex-col sm:flex-row gap-3">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.96 }}
             disabled={!product.inStock}
             onClick={handleAddToCart}
             className="flex-1 py-4 bg-[#0A2424] text-[#F5F2EB] text-xs uppercase tracking-[0.25em] hover:bg-[#0A2424]/90 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
@@ -154,10 +176,11 @@ export default function ProductActions({ product }) {
               : added
               ? "Added to Cart ✓"
               : "Add to Cart"}
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.96 }}
             onClick={handleWishlist}
             className={`px-6 py-4 border border-[#0A2424] text-xs uppercase tracking-[0.2em] transition cursor-pointer ${
               wishlisted
@@ -166,9 +189,9 @@ export default function ProductActions({ product }) {
             }`}
           >
             {wishlisted ? "Saved ♥" : "Wishlist ♡"}
-          </button>
+          </motion.button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

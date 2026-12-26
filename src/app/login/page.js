@@ -1,16 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { useStore } from "@/context/StoreContext";
+import Spinner from "@/components/Spinner";
 
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
-  const { login, signup } = useStore();
+  const [submitting, setSubmitting] = useState(false);
+
+  const { user, login, signup } = useStore();
   const router = useRouter();
+
+  // Agar user pehle se logged in hai to /shop par redirect karein
+  useEffect(() => {
+    if (user) {
+      router.replace("/shop");
+    }
+  }, [user, router]);
+
+  // Redirect ke dauran spinner dikhayein
+  if (user) {
+    return <Spinner fullScreen text="Redirecting to shop..." />;
+  }
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -25,21 +41,29 @@ export default function LoginPage() {
       return;
     }
 
+    setSubmitting(true);
+
     const result = isLogin
       ? login(formData.email, formData.password)
       : signup(formData.name, formData.email, formData.password);
 
     if (!result.success) {
       setError(result.message);
+      setSubmitting(false);
       return;
     }
 
-    router.push("/shop");
+    router.replace("/shop");
   };
 
   return (
     <main className="min-h-screen bg-[#F5F2EB] text-[#0A2424] flex items-center justify-center px-6 py-16">
-      <div className="w-full max-w-md bg-[#EAE5D9]/50 border border-[#0A2424]/20 p-8 md:p-10">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="w-full max-w-md bg-[#EAE5D9]/50 border border-[#0A2424]/20 p-8 md:p-10"
+      >
         <p className="text-xs uppercase tracking-[0.25em] text-[#0A2424]/60 text-center mb-2">
           Zayra Account
         </p>
@@ -100,9 +124,19 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="w-full py-3.5 bg-[#0A2424] text-[#F5F2EB] text-xs uppercase tracking-[0.25em] hover:bg-[#0A2424]/90 transition cursor-pointer"
+            disabled={submitting}
+            className="w-full py-3.5 bg-[#0A2424] text-[#F5F2EB] text-xs uppercase tracking-[0.25em] hover:bg-[#0A2424]/90 transition cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
           >
-            {isLogin ? "Sign In" : "Sign Up"}
+            {submitting ? (
+              <>
+                <span className="w-3.5 h-3.5 border-2 border-[#F5F2EB]/40 border-t-[#F5F2EB] rounded-full animate-spin" />
+                {isLogin ? "Signing In..." : "Creating Account..."}
+              </>
+            ) : isLogin ? (
+              "Sign In"
+            ) : (
+              "Sign Up"
+            )}
           </button>
         </form>
 
@@ -128,7 +162,7 @@ export default function LoginPage() {
             ← Back to Home
           </Link>
         </div>
-      </div>
+      </motion.div>
     </main>
   );
 }
